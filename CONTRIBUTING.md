@@ -124,6 +124,7 @@ command needs a matching branch in `examples/ui_preview.rs`.
 ## Working with AI coding agents
 
 Agents are welcome contributors too. [AGENTS.md](AGENTS.md) has the short version of the
-conventions above; point your agent at it and at ADR.md. With Claude Code, the `implement`
-skill (`.claude/skills/implement/`) runs one background worker per issue, each in its own git
-worktree and PR, and reviews and merges the PRs with you.
+conventions above; point your agent at it and at ADR.md. With Claude Code, the maintainer's
+`implement` skill (from a personal agent playbook, configured in
+[.claude/workflow.yml](.claude/workflow.yml)) runs one background worker per issue, each in its
+own git worktree and PR, reviews every PR, and merges them with you.

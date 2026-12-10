@@ -12,3 +12,7 @@ app/src-tauri/gen/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Claude Code
+/.claude/worktrees/
+/.claude/scheduled_tasks.lock

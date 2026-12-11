@@ -1,0 +1,35 @@
+# Configuration for the `implement` skill (agent-playbook).
+# Claude reads this file as text; comments are fine. Leave a key out when it doesn't apply.
+
+repo: sitzriese89/setup-assistant
+summary: a Rust + Tauri 2 sim-racing setup assistant
+
+worker:
+  # Model for the background workers: inherit (= coordinator's model) | opus | sonnet | haiku | fable
+  model: inherit
+  # Reasoning effort for workers: inherit | low | medium | high | xhigh | max
+  effort: inherit
+  target_dir: 'C:\t\w{n}'
+  tests:
+    - "Detectors: a demo case in crates/setup-core/src/demo.rs asserting exact detections."
+    - "New Tauri commands: a branch in crates/setup-core/examples/ui_preview.rs."
+    - "Detector changes: `replay` output on the local recordings in
+      %APPDATA%\\dev.simracing.setupassistant\\recordings, before and after, in the PR."
+
+shared_files:
+  - path: crates/setup-core/src/live.rs
+  - path: crates/setup-core/src/telemetry.rs together with the tests in lib.rs
+
+review:
+  checks:
+    - Tauri command <-> ui_preview parity.
+    - setup-core stays game- and UI-agnostic.
+    - Detector changes - run `replay` on the local recordings before and after and compare.
+    - No threshold changes without a recording or a stated reason.
+  run: cargo run -p setup-core --example ui_preview, open http://127.0.0.1:1420, Live telemetry -> Try demo lap
+  post_comment: false
+
+after_merge:
+  - Add a row to the To test list in docs/sim-testing.md for anything only driving can confirm.
+
+report_hint: anything only driving in RaceRoom can confirm

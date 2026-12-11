@@ -9,7 +9,8 @@ worked one issue per PR. Before picking or starting work, read its Status sectio
 **Now** marker, and run `gh pr list` for what is already in review.
 
 Issues are implemented by background workers, one per issue in its own worktree and PR, with
-this session as coordinator: use the `implement` skill.
+this session as coordinator that reviews every PR: use the `implement` skill. Its settings
+(worker model, shared files, review checks) are in [.claude/workflow.yml](.claude/workflow.yml).
 
 ## Ground rules
 
